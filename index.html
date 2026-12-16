@@ -97,22 +97,22 @@
       <button class="admin-only hidden" data-page="licenses"><span class="ico" data-icon="license"></span>Licenças</button>
       <button data-page="history"><span class="ico" data-icon="history"></span>Histórico</button>
     </nav>
-    <div class="side-note"><strong>Consulta pública</strong>Qualquer pessoa com o link pode consultar equipamentos e reservas. Alterações exigem acesso administrativo.</div>
+    <div class="side-note"><strong>Modo consulta</strong>Qualquer pessoa pode consultar equipamentos e reservas. Apenas administradores podem alterar os dados.</div>
   </aside>
   <main>
-    <header class="topbar"><div><b id="top-title">Dashboard</b><br><small>Controle de VPUs e licenças Nedap</small></div><div class="top-actions"><span class="public-pill">● Consulta pública</span><button class="outline" id="admin-button">Acesso administrativo</button></div></header>
+    <header class="topbar"><div><b id="top-title">Dashboard</b><br><small>Controle de VPUs e licenças Nedap</small></div><div class="top-actions"><span class="public-pill">● Modo consulta</span><button class="outline" id="admin-button">Entrar como administrador</button></div></header>
     <div class="content">
       <section id="page-dashboard">
         <div class="page-head"><div><h1>Visão geral</h1><p>Acompanhe os equipamentos e as reservas do estoque.</p></div><button class="primary admin-only hidden" data-action="new-equipment">＋ Cadastrar VPU</button></div>
         <div class="stats">
           <div class="stat"><div class="stat-top"><span>Total de VPUs</span><span class="stat-icon" data-icon="equipment"></span></div><div class="stat-num" id="stat-total">—</div><div class="stat-foot">Equipamentos cadastrados</div></div>
           <div class="stat"><div class="stat-top"><span>Disponíveis</span><span class="stat-icon" data-icon="check"></span></div><div class="stat-num" id="stat-available">—</div><div class="stat-foot">Prontas para reserva</div></div>
-          <div class="stat"><div class="stat-top"><span>Reservadas</span><span class="stat-icon" data-icon="reservation"></span></div><div class="stat-num" id="stat-reserved">—</div><div class="stat-foot">Aguardando separação/retirada</div></div>
-          <div class="stat"><div class="stat-top"><span>Em campo</span><span class="stat-icon" data-icon="field"></span></div><div class="stat-num" id="stat-field">—</div><div class="stat-foot">Retiradas para instalação</div></div>
+          <div class="stat"><div class="stat-top"><span>Reservadas</span><span class="stat-icon" data-icon="reservation"></span></div><div class="stat-num" id="stat-reserved">—</div><div class="stat-foot">VPU reservada para uma fazenda</div></div>
+          <div class="stat"><div class="stat-top"><span>Em campo</span><span class="stat-icon" data-icon="field"></span></div><div class="stat-num" id="stat-field">—</div><div class="stat-foot">Já retirada ou em uso na fazenda</div></div>
         </div>
         <div id="dashboard-separation-alert" class="notice separation-alert hidden" role="status" aria-live="polite"></div>
         <div class="panel"><div class="panel-head"><h2>Próximas reservas</h2><button class="secondary" data-goto="reservations">Ver todas</button></div><div class="table-wrap"><table><thead><tr><th>Cliente / Fazenda</th><th>Equipamento</th><th>Licença</th><th>Instalação</th><th>Situação</th></tr></thead><tbody id="dashboard-reservations"></tbody></table></div></div>
-        <div class="panel"><div class="panel-head"><h2>Separar / retirar <span class="tag amber" id="dashboard-separation-count">0 pendentes</span></h2><button class="secondary" data-goto="stock">Ver estoque</button></div><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>VPU</th><th>Licença</th><th>Data</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="dashboard-stock-reservations"></tbody></table></div></div>
+        <div class="panel"><div class="panel-head"><h2>Preparar para retirada <span class="tag amber" id="dashboard-separation-count">0 pendentes</span></h2><button class="secondary" data-goto="stock">Ver estoque</button></div><div class="table-wrap"><table><thead><tr><th>Fazenda / cliente</th><th>VPU</th><th>Licença</th><th>Instalação prevista</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="dashboard-stock-reservations"></tbody></table></div></div>
         <div class="panel"><div class="panel-head"><h2>Equipamentos atualizados</h2><button class="secondary" data-goto="equipments">Ver equipamentos</button></div><div class="table-wrap"><table><thead><tr><th>Identificação</th><th>Modelo</th><th>Chave de licença</th><th>Situação</th></tr></thead><tbody id="dashboard-equipment"></tbody></table></div></div>
       </section>
 
@@ -128,9 +128,9 @@
 
       <section id="page-stock" class="hidden">
         <div class="page-head"><div><h1>Estoque</h1><p>Consulta rápida para localizar e separar o equipamento correto.</p></div></div>
-        <div class="notice">Confira sempre a identificação física da etiqueta e a chave de licença exibida antes de separar a VPU.</div>
+        <div class="notice"><b>Fluxo da reserva:</b> 1) confirmar a separação da VPU &nbsp;→&nbsp; 2) retirar com o cliente &nbsp;→&nbsp; 3) marcar como em campo.</div>
         <div class="panel"><div class="panel-head"><h2>Equipamentos disponíveis</h2><span class="tag green" id="stock-count">0 disponíveis</span></div><div class="table-wrap"><table><thead><tr><th>Identificação</th><th>Modelo</th><th>Chave de licença</th><th>Última atualização</th><th>Ações</th></tr></thead><tbody id="stock-available"></tbody></table></div></div>
-        <div class="panel"><div class="panel-head"><h2>Separar / retirar</h2><span class="muted">Reservas ativas</span></div><div class="table-wrap"><table><thead><tr><th>Cliente</th><th>VPU</th><th>Licença</th><th>Data</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="stock-reservations"></tbody></table></div></div>
+        <div class="panel"><div class="panel-head"><h2>Preparar para retirada</h2><span class="muted">Reservas ativas</span></div><div class="table-wrap"><table><thead><tr><th>Fazenda / cliente</th><th>VPU</th><th>Licença</th><th>Instalação prevista</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="stock-reservations"></tbody></table></div></div>
       </section>
 
       <section id="page-licenses" class="hidden">
@@ -153,7 +153,7 @@
   </main>
 </div>
 
-<div id="login-modal" class="modal-backdrop hidden"><div class="modal" style="max-width:420px"><div class="modal-head"><h3>Acesso administrativo</h3><button class="x" data-close>×</button></div><div class="modal-content"><p class="muted" style="margin-top:0">Entre com o usuário autorizado para cadastrar equipamentos e gerenciar reservas.</p><div class="field"><label>Usuário ou e-mail</label><input id="login-email" type="text" autocomplete="username" placeholder="Alta"></div><div class="field" style="margin-top:12px"><label>Senha</label><input id="login-password" type="password" autocomplete="current-password" placeholder="Sua senha"></div><div class="modal-actions"><button class="secondary" data-close>Cancelar</button><button class="primary" id="login-submit">Entrar</button></div><p id="login-error" style="color:#b33b3b;font-size:12px"></p></div></div></div>
+<div id="login-modal" class="modal-backdrop hidden"><div class="modal" style="max-width:420px"><div class="modal-head"><h3>Entrar como administrador</h3><button class="x" data-close>×</button></div><div class="modal-content"><p class="muted" style="margin-top:0">Use o acesso autorizado para cadastrar equipamentos e alterar reservas.</p><div class="field"><label>Usuário ou e-mail</label><input id="login-email" type="text" autocomplete="username" placeholder="Alta"></div><div class="field" style="margin-top:12px"><label>Senha</label><input id="login-password" type="password" autocomplete="current-password" placeholder="Sua senha"></div><div class="modal-actions"><button class="secondary" data-close>Cancelar</button><button class="primary" id="login-submit">Entrar</button></div><p id="login-error" style="color:#b33b3b;font-size:12px"></p></div></div></div>
 <div id="form-modal" class="modal-backdrop hidden"><div class="modal"><div class="modal-head"><h3 id="form-title">Cadastro</h3><button class="x" data-close>×</button></div><div class="modal-content" id="form-content"></div></div></div>
 <div id="confirm-modal" class="modal-backdrop hidden"><div class="modal" style="max-width:430px" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="modal-content"><div class="confirm-symbol" id="confirm-symbol"></div><h3 id="confirm-title" style="margin:0 0 8px;font-size:18px">Confirmar ação</h3><p class="confirm-message" id="confirm-message"></p><div class="modal-actions"><button class="secondary" data-confirm-cancel>Cancelar</button><button class="danger" id="confirm-submit" data-confirm-accept>Excluir</button></div></div></div></div>
 <div id="toast" class="toast hidden"></div>
@@ -189,7 +189,7 @@
   const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]||""}</svg>`;
   const date = v => v ? new Date(v + (String(v).length===10 ? "T12:00:00" : "")).toLocaleDateString("pt-BR") : "—";
   const dateTime = v => v ? new Date(v).toLocaleString("pt-BR") : "—";
-  const statusLabel = s => ({awaiting_update:"Aguardando atualização",available:"Disponível",reserved:"Reservada",separating:"Separada",in_field:"Em campo",maintenance:"Em manutenção",installed:"Concluída",returned:"Devolvida",cancelled:"Cancelada",used:"Usada",inactive:"Inativa"}[s] || s || "—");
+  const statusLabel = s => ({awaiting_update:"Aguardando atualização",available:"Disponível",reserved:"Reservada",separating:"Separada — pronta para retirada",in_field:"Em campo",maintenance:"Em manutenção",installed:"Instalação concluída",returned:"Devolvida",cancelled:"Reserva cancelada",used:"Em uso",inactive:"Inativa"}[s] || s || "—");
   const statusClass = s => ({available:"green",reserved:"amber",separating:"amber",in_field:"blue",used:"blue",awaiting_update:"red",maintenance:"red",inactive:"red"}[s] || "");
   const toast = (msg, error=false) => { $("toast").textContent=msg; $("toast").className="toast"+(error?" error":""); setTimeout(()=>$("toast").classList.add("hidden"),3500); };
   const activeReservations = () => reservations.filter(r=>["reserved","separating","in_field"].includes(r.status));
@@ -203,8 +203,8 @@
     $(targetId).innerHTML=rows.map(r=>{
       const eq=eqFor(r.equipment_id);
       const shareAndCopy=`<button class="icon-button copy" data-copy-reservation="${r.id}">${icon("copy")}Copiar chave</button><button class="icon-button whatsapp" data-share-reservation="${r.id}">${icon("whatsapp")}WhatsApp</button>`;
-      const quickAction=r.status==="reserved"?`<button class="icon-button quick" data-stock-status="${r.id}" data-next-status="separating">${icon("check")}Marcar separada</button>`:isAdmin?`<button class="icon-button quick" data-stock-status="${r.id}" data-next-status="installed">${icon("check")}Concluir</button>`:"";
-      const adminActions=isAdmin?`${quickAction}<button class="icon-button edit" data-stock-action="${r.id}">${icon("refresh")}Editar</button><button class="icon-button delete" data-delete-reservation="${r.id}" aria-label="Excluir reserva de ${esc(r.farm_name)}">${icon("trash")}Excluir</button>`:quickAction;
+      const quickAction=r.status==="reserved"?`<button class="icon-button quick" data-stock-status="${r.id}" data-next-status="separating">${icon("check")}Confirmar separação</button>`:isAdmin?`<button class="icon-button quick" data-stock-status="${r.id}" data-next-status="installed">${icon("check")}Marcar em campo</button>`:"";
+      const adminActions=isAdmin?`${quickAction}<button class="icon-button edit" data-stock-action="${r.id}">${icon("refresh")}Alterar situação</button><button class="icon-button delete" data-delete-reservation="${r.id}" aria-label="Excluir reserva de ${esc(r.farm_name)}">${icon("trash")}Excluir</button>`:quickAction;
       return `<tr><td><b>${esc(r.farm_name)}</b></td><td>${esc(eq?.label||"—")}</td><td class="mono">${esc(licenseFor(r))}</td><td>${date(r.installation_date)}</td><td>${badge(r.status)}</td><td><div class="stock-actions">${shareAndCopy}${adminActions}</div></td></tr>`;
     }).join("")||noRows(6,"Nenhum equipamento reservado.");
   }
@@ -384,7 +384,7 @@
     $("dashboard-separation-count").textContent=pendingSeparation+" pendente"+(pendingSeparation===1?"":"s");
     if(separationAlert.dataset.pendingCount!==String(pendingSeparation)){
       separationAlert.dataset.pendingCount=String(pendingSeparation);
-      separationAlert.innerHTML=`${pendingSeparation} reserva${pendingSeparation===1?"":"s"} aguardando separação. A equipe pode marcar como separada diretamente nesta Dashboard.<button class="secondary" data-scroll-to="dashboard-stock-reservations">Ir para separação</button>`;
+      separationAlert.innerHTML=`${pendingSeparation} reserva${pendingSeparation===1?"":"s"} aguardando separação. Confirme qual VPU foi separada antes da retirada.<button class="secondary" data-scroll-to="dashboard-stock-reservations">Ver pendências</button>`;
     }
     const next=activeReservations().slice(0,6);
     $("dashboard-reservations").innerHTML=next.length?next.map(r=>{const e=eqFor(r.equipment_id);return `<tr><td><b>${esc(r.farm_name)}</b></td><td>${esc(e?.label||"—")}</td><td class="mono">${esc(licenseFor(r))}</td><td>${date(r.installation_date)}</td><td>${badge(r.status)}</td></tr>`}).join(""):noRows(5,"Nenhuma reserva ativa.");
@@ -395,7 +395,7 @@
     $("equipment-rows").innerHTML=filtered.map(e=>`<tr><td><b>${esc(e.label)}</b></td><td>${esc(e.model||"—")}</td><td class="mono">${esc(e.license_key||"—")}</td><td>${date(e.updated_on)}</td><td>${badge(e.status)}</td><td>${isAdmin?`<button class="icon-button edit" data-edit-equipment="${e.id}" aria-label="Editar ${esc(e.label)}">${icon("edit")}Editar</button> <button class="icon-button delete" data-delete-equipment="${e.id}" aria-label="Excluir ${esc(e.label)}">${icon("trash")}Excluir</button>`:""}</td></tr>`).join("")||noRows(6,"Nenhum equipamento encontrado.");
     const rq=($("reservation-search")?.value||"").toLowerCase(), rf=$("reservation-filter")?.value||"";
     const filteredR=reservations.filter(r=>(!rf||r.status===rf)&&[r.farm_name,eqFor(r.equipment_id)?.label,licenseFor(r)].join(" ").toLowerCase().includes(rq));
-    $("reservation-rows").innerHTML=filteredR.map(r=>`<tr><td><b>${esc(r.farm_name)}</b></td><td>${esc(eqFor(r.equipment_id)?.label||"—")}</td><td class="mono">${esc(licenseFor(r))}</td><td>${date(r.installation_date)}</td><td>${badge(r.status)}</td><td>${isAdmin?`<button class="icon-button edit" data-edit-reservation="${r.id}">${icon("refresh")}Gerenciar</button> <button class="icon-button delete" data-delete-reservation="${r.id}" aria-label="Excluir reserva de ${esc(r.farm_name)}">${icon("trash")}Excluir</button>`:""}</td></tr>`).join("")||noRows(6,"Nenhuma reserva encontrada.");
+    $("reservation-rows").innerHTML=filteredR.map(r=>`<tr><td><b>${esc(r.farm_name)}</b></td><td>${esc(eqFor(r.equipment_id)?.label||"—")}</td><td class="mono">${esc(licenseFor(r))}</td><td>${date(r.installation_date)}</td><td>${badge(r.status)}</td><td>${isAdmin?`<button class="icon-button edit" data-edit-reservation="${r.id}">${icon("refresh")}Alterar situação</button> <button class="icon-button delete" data-delete-reservation="${r.id}" aria-label="Excluir reserva de ${esc(r.farm_name)}">${icon("trash")}Excluir</button>`:""}</td></tr>`).join("")||noRows(6,"Nenhuma reserva encontrada.");
     const stock=equipment.filter(e=>e.status==="available"); $("stock-count").textContent=stock.length+" disponíveis";
     $("stock-available").innerHTML=stock.map(e=>`<tr><td><b>${esc(e.label)}</b></td><td>${esc(e.model||"—")}</td><td class="mono">${esc(e.license_key||"—")}</td><td>${date(e.updated_on)}</td><td>${e.license_key?`<div class="stock-actions"><button class="icon-button copy" data-copy-equipment="${e.id}" aria-label="Copiar chave da ${esc(e.label)}">${icon("copy")}Copiar chave</button><button class="icon-button whatsapp" data-share-equipment="${e.id}" aria-label="Compartilhar ${esc(e.label)} no WhatsApp">${icon("whatsapp")}WhatsApp</button></div>`:"—"}</td></tr>`).join("")||noRows(5,"Nenhuma VPU disponível.");
     renderStockReservations("stock-reservations");
@@ -456,7 +456,7 @@
   function reservationForm(item={}){
     if(!requireAdmin())return;
     const choices=equipment.filter(e=>e.license_key&&(!item.id||e.id===item.equipment_id||e.status==="available"));
-    $("form-title").textContent=item.id?"Gerenciar reserva":"Nova reserva";
+    $("form-title").textContent=item.id?"Alterar situação da reserva":"Nova reserva";
     if(item.id){
       $("form-content").innerHTML=`<form id="reservation-form"><div class="form-grid">
       <div class="field wide"><label>Cliente / Fazenda</label><input value="${esc(item.farm_name)}" disabled></div>
@@ -500,9 +500,9 @@
   async function checkAdmin(){
     if(!db)return;const {data:{user}}=await db.auth.getUser();if(!user){isAdmin=false;return;}
     const {data,error}=await db.from("app_admins").select("user_id").eq("user_id",user.id).maybeSingle();isAdmin=!!data&&!error;
-    $("admin-button").textContent=isAdmin?"Sair do administrativo":"Acesso administrativo";
+    $("admin-button").textContent=isAdmin?"Sair do modo administrativo":"Entrar como administrador";
   }
-  async function logout(){await db.auth.signOut();isAdmin=false;$("admin-button").textContent="Acesso administrativo";render();toast("Sessão encerrada.");}
+  async function logout(){await db.auth.signOut();isAdmin=false;$("admin-button").textContent="Entrar como administrador";render();toast("Sessão encerrada.");}
   function licenseForm(item={}){
     if(!requireAdmin())return;
     $("form-title").textContent=item.id?"Editar licença":"Cadastrar licença";
